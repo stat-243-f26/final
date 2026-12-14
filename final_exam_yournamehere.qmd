@@ -11,7 +11,7 @@ editor: source
 
 This exam is open course materials, but closed internet and any other resources. Specifically, you may use: your past labs from this course, materials posted on the course website, and any materials you have aggregated based on only course materials. You may **not** use Google, generative AI, or other outside materials for this exam. You may, however, reference the R help files (accessed with `?function_name`) for specifics related to using a function.  
 
-As your are working through your exam, make sure to "Render" the document early and often. Take a look at the PDF output, as this is what you will turn in on Gradescope. Make sure the output is fully readable and is something that you are proud of. Take care to make sure code, writing, and headers are formatted neatly and presentably. 
+As you are working through your exam, make sure to "Render" the document early and often. Take a look at the PDF output, as this is what you will turn in on Gradescope. Make sure the output is fully readable and is something that you are proud of. Take care to make sure code, writing, and headers are formatted neatly and presentably. 
 
 **You are not allowed to use any generative AI models (like ChatGPT) on your exam.**
 
@@ -29,7 +29,6 @@ library(tidyverse)
 library(gglm)
 library(leaps)
 library(glmnet)
-library(gbm)
 library(rpart)
 library(rpart.plot)
 library(randomForest)
@@ -86,13 +85,13 @@ Based on your forward/backward selection process, choose an optimal subset of va
 
 f. Perform ridge regression and LASSO and use cross-validation to find the optimal regression penalty for each model. Create parameter path plots, along with cross-validated error plots, for each model.
 
-g. Create the following tree-based models on the training data and tune the relevant tuning parameters (e.g., $\alpha$) using cross-validation:
-  - A pruned regression tree (no bagging, boosting, or random forests)
+g. Create the following tree-based models on the training data, using default settings unless otherwise specified:
+  - A single regression tree using `rpart()` (no bagging, boosting, or random forests)
   - A `randomForest()` model that performs only bagging and no actual random forests (recall that bagging is the special case of random forests with $m = p$). 
   - A `randomForest()` model that uses $m = p/3$.
 
 
-h. Compute the both the MSE and the bias of each of your models from parts (c) - (g) on the **test** data. Which model has the best predictive accuracy in terms of MSE? Which model has the worst? Which model is the most biased? Which is the least? What traits do each of the best performing models have in common? Explain why this makes sense, based on your answer to part (b).
+h. Compute the MSE of each of your models from parts (c) - (g) on the **test** data. Which model has the best predictive accuracy in terms of MSE? Which model has the worst? What traits do each of the best performing models have in common? Explain why this makes sense, based on your answer to part (b)
 
 
 
